@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Editor PDF Bisesi Gianluca — Modifica i tuoi PDF gratis nel tuo browser</title>
+<meta name="description" content="Editor PDF Bisesi Gianluca: apri, modifica, compila e firma i tuoi PDF gratis nel tuo browser. Basta la registrazione gratuita con email verificata. I PDF non lasciano mai il tuo dispositivo.">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1f4e79">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/webp" href="logo.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Editor PDF Bisesi Gianluca — Modifica i tuoi PDF gratis nel tuo browser">
+<meta property="og:description" content="Testi, immagini, forme, disegni, firma e moduli compilabili sui tuoi PDF: gratis, con la registrazione gratuita con email verificata e senza caricare i file su nessun server.">
+<meta property="og:url" content="https://vetrinaoccasioni.github.io/editor-pdf/">
+<meta property="og:image" content="https://vetrinaoccasioni.github.io/editor-pdf/logo.webp">
+<meta name="twitter:card" content="summary_large_image">
+<script src="firebase-config.js"></script>
+<script src="otp-config.js"></script>
+</head>
+<body>
+<header>
+  <img src="logo.webp" alt="Logo Editor PDF Bisesi Gianluca" style="display:block;margin:10px auto;max-width:200px;height:auto">
+  <p class="nome-sito">Editor PDF Bisesi Gianluca</p>
+  <p class="sottotitolo">Modifica i tuoi PDF gratis, direttamente nel browser</p>
+  <nav>
+    <ul>
+      <li><a href="index.html">Home</a></li>
+      <li><a href="privacy.html">Privacy</a></li>
+      <li><a href="account.html" id="auth-link">Accedi</a></li>
+    </ul>
+  </nav>
+</header>
+<style>@media (display-mode: standalone){.installa-app{display:none!important}}</style>
+<!-- INSTALLA-APP -->
+<section class="installa-app" style="background:linear-gradient(135deg,#0a2547 0%,#1f4e79 55%,#0a2547 100%);color:#fff;text-align:center;padding:30px 16px;border-top:4px solid #f5a623;border-bottom:4px solid #f5a623">
+  <div style="display:inline-block;background:#f5a623;color:#0d2342;font-weight:800;letter-spacing:2px;border-radius:999px;padding:4px 16px;font-size:.85rem;margin-bottom:10px">APP UFFICIALE</div>
+  <h2 style="margin:0 0 8px;font-size:1.6rem;color:#ffc94d;text-shadow:0 2px 8px rgba(0,0,0,.45)">📱 Prova gratuitamente la nostra app</h2>
+  <p style="margin:0 auto 16px;max-width:560px">Installala sul tuo telefono: veloce, senza store, sempre a portata di tocco. <strong>La prossima potrebbe essere la tua</strong>: realizziamo app su misura per la tua attività.</p>
+  <button id="btn-installa-app" type="button" style="background:#f5a623;color:#14243e;border:0;border-radius:999px;padding:14px 30px;font-size:1.08rem;font-weight:800;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.35)">Installa l'app gratis</button>
+  <p id="installa-app-hint" style="display:none;margin:14px auto 0;max-width:520px;font-size:.95rem">Per installarla: tocca il menu del browser (⋮ in alto a destra) e scegli «Installa app» oppure «Aggiungi a schermata Home».</p>
+</section>
+<script src="installa-app.js"></script>
+
+<main>
+  <h1>Modifica i tuoi PDF in pochi tocchi</h1>
+  <p>Benvenuto sull'<strong>Editor PDF Bisesi Gianluca</strong>: apri un PDF e aggiungi <strong>testi, immagini, forme, disegni, evidenziazioni e la tua firma</strong>, compila i moduli, ruota e riordina le pagine, unisci più PDF in uno solo. Alla fine <strong>scarichi o stampi</strong> il PDF modificato. È <strong>gratuito</strong>: per usarlo serve solo la registrazione gratuita con email verificata.</p>
+
+  <p class="banner-gratuito">GRATUITO — serve solo la registrazione gratuita con email verificata</p>
+
+  <p class="avviso-privacy-ed">🔒 I tuoi PDF non lasciano mai il tuo dispositivo: la modifica avviene qui, nel tuo browser.</p>
+
+  <div id="blocco-registrazione" class="blocco-registrazione">
+    <p class="blocco-titolo">È GRATIS: registrati con la tua email, confermala e modifica subito i tuoi PDF</p>
+    <p>Crea il tuo account gratuito (è lo stesso di tutti i nostri siti), conferma l'email di verifica e l'editor si sblocca subito. Niente costi, niente abbonamenti.</p>
+    <p id="blocco-extra" class="nota" style="display:none"></p>
+    <p>
+      <a class="pulsante btn-scegli" href="account.html">Registrati gratis</a>
+      <a class="pulsante pulsante-secondario" href="account.html">Accedi</a>
+    </p>
+  </div>
+
+  <div id="area-editor" style="display:none">
+    <div id="zona-drop" class="zona-drop">
+      <p class="grande">Trascina qui i tuoi PDF</p>
+      <p>oppure</p>
+      <p><button type="button" id="btn-scegli-file" class="pulsante btn-scegli">📂 Apri un PDF</button></p>
+      <p class="nota">Puoi aprire anche più PDF insieme: verranno uniti in un unico documento, in ordine.</p>
+      <input type="file" id="input-file" accept="application/pdf,.pdf" multiple hidden>
+      <input type="file" id="input-immagine" accept="image/*" hidden>
+    </div>
+
+    <div id="messaggi" aria-live="polite"></div>
+    <p id="elenco-documenti" class="nota" style="display:none"></p>
+
+    <div id="area-lavoro" style="display:none">
+      <div class="barra-strumenti" id="barra-strumenti">
+        <button type="button" class="btn-strumento attivo" data-strumento="seleziona">↖️ Seleziona</button>
+        <button type="button" class="btn-strumento" data-strumento="testo">🔤 Testo</button>
+        <button type="button" class="btn-strumento" data-strumento="modifica-testo">🖊️ Modifica testo</button>
+        <button type="button" class="btn-strumento" data-strumento="immagine">🖼️ Immagine</button>
+        <button type="button" class="btn-strumento" data-strumento="rettangolo">⬜ Rettangolo</button>
+        <button type="button" class="btn-strumento" data-strumento="ellisse">⭕ Ellisse</button>
+        <button type="button" class="btn-strumento" data-strumento="linea">╱ Linea</button>
+        <button type="button" class="btn-strumento" data-strumento="disegno">✏️ Disegno</button>
+        <button type="button" class="btn-strumento" data-strumento="evidenziatore">🖍️ Evidenziatore</button>
+        <button type="button" class="btn-strumento" data-strumento="copertura">⬛ Copertura</button>
+        <button type="button" class="btn-strumento" id="btn-firma">✍️ Firma</button>
+        <button type="button" class="btn-strumento" id="btn-elimina-oggetto" disabled>🗑️ Cancella oggetto</button>
+      </div>
+
+      <div class="pannello-opzioni-strum" id="pannello-opzioni">
+        <label>Colore <input type="color" id="opt-colore" value="#1a1a1a"></label>
+        <label>Grandezza testo / tratto <input type="range" id="opt-dimensione" min="6" max="72" value="18"> <span id="opt-dimensione-valore">18</span></label>
+        <label>Carattere
+          <select id="opt-carattere">
+            <option value="Helvetica">Normale</option>
+            <option value="Times">Classico (Times)</option>
+            <option value="Courier">Macchina da scrivere</option>
+          </select>
+        </label>
+        <label><input type="checkbox" id="opt-riempimento"> Riempi le forme</label>
+      </div>
+      <p class="nota" id="suggerimento-strumento" style="display:none"></p>
+
+      <div class="area-lavoro">
+        <div class="colonna-miniature" id="miniature"></div>
+        <div class="vista-pagina">
+          <div class="contenitore-pagina" id="contenitore-pagina">
+            <canvas id="pagina-canvas" class="pagina-base"></canvas>
+            <canvas id="strato-canvas" class="strato-disegno"></canvas>
+            <div id="strato-oggetti"></div>
+          </div>
+          <div class="barra-pagine">
+            <button type="button" class="pulsante pulsante-secondario" id="btn-pagina-precedente">← Pagina prima</button>
+            <span class="nota" id="indicatore-pagina" style="align-self:center;font-weight:700"></span>
+            <button type="button" class="pulsante pulsante-secondario" id="btn-pagina-successiva">Pagina dopo →</button>
+            <button type="button" class="pulsante pulsante-secondario" id="btn-ruota-pagina">🔄 Ruota pagina</button>
+            <button type="button" class="pulsante pulsante-secondario" id="btn-aggiungi-pagina">➕ Pagina bianca</button>
+            <button type="button" class="pulsante pulsante-secondario" id="btn-elimina-pagina">🗑️ Elimina pagina</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="sezione-moduli" class="sezione-moduli" style="display:none">
+        <h2 style="margin-top:0">Modulo da compilare</h2>
+        <p class="nota">Questo PDF contiene campi compilabili: scrivi qui i valori e verranno salvati dentro al PDF quando lo scarichi.</p>
+        <div id="campi-modulo"></div>
+      </div>
+
+      <div id="pannello-firma" class="pannello-firma" style="display:none">
+        <h2 style="margin-top:0">La tua firma</h2>
+        <p class="nota">Firma dentro il riquadro con il dito o con il mouse, poi tocca «Inserisci la firma»: potrai spostarla e ingrandirla sulla pagina.</p>
+        <canvas id="canvas-firma" width="520" height="200"></canvas>
+        <div class="azioni-finali">
+          <button type="button" class="pulsante" id="btn-firma-inserisci">Inserisci la firma</button>
+          <button type="button" class="pulsante pulsante-secondario" id="btn-firma-pulisci">Pulisci</button>
+          <button type="button" class="pulsante pulsante-secondario" id="btn-firma-annulla">Annulla</button>
+        </div>
+      </div>
+
+      <div class="azioni-finali">
+        <button type="button" class="pulsante btn-grande" id="btn-scarica">⬇️ Scarica PDF</button>
+        <button type="button" class="pulsante pulsante-blu btn-grande" id="btn-stampa">🖨️ Stampa</button>
+      </div>
+      <p class="nota">«Scarica PDF» crea il PDF modificato con tutto quello che hai inserito. «Stampa» apre il PDF risultante in una nuova scheda, pronto da stampare.</p>
+    </div>
+  </div><!-- /area-editor -->
+
+  <h2>Come funziona</h2>
+  <div class="passaggi">
+    <div class="passaggio">
+      <span class="numero">1</span>
+      <p><strong>Registrati gratis</strong> con la tua email e confermala con la verifica: è l'unica cosa che serve, l'editor è gratuito.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">2</span>
+      <p><strong>Apri il PDF</strong> trascinandolo nel riquadro oppure con il pulsante «Apri un PDF». Se ne apri più di uno, vengono uniti.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">3</span>
+      <p><strong>Modifica la pagina</strong> con gli strumenti: testi, immagini, forme, disegni, firma e moduli da compilare. Con <strong>Modifica testo</strong>: tocca una riga e riscrivila — l'editor copre la riga originale e inserisce il tuo testo corretto, con un carattere standard simile all'originale.</p>
+    </div>
+    <div class="passaggio">
+      <span class="numero">4</span>
+      <p><strong>Scarica o stampa</strong> il PDF modificato: tutto avviene sul tuo dispositivo, i file non vanno su nessun server.</p>
+    </div>
+  </div>
+
+  <h2>Cosa puoi fare</h2>
+  <div class="passaggi">
+    <div class="passaggio">
+      <p><strong>🔤 Testi e immagini</strong><br>Aggiungi caselle di testo dove vuoi, con grandezza e colore a scelta, e inserisci immagini e la tua firma.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>✏️ Forme e disegni</strong><br>Rettangoli, ellissi, linee, disegno a mano libera ed evidenziatore trasparente, con tratto regolabile.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>🖊️ Modifica testo esistente</strong><br>Tocca una riga e riscrivila: l'editor copre la riga originale e inserisce il tuo testo corretto, con un carattere standard simile all'originale.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>⬛ Copri e riscrivi</strong><br>Con la copertura bianca nascondi una parte del PDF e ci riscrivi sopra: il modo semplice per correggere un modulo.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>📝 Moduli compilabili</strong><br>Se il PDF ha campi da compilare, li riconosciamo e puoi scriverci dentro: i valori restano salvati nel PDF.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>📄 Pagine</strong><br>Ruota una pagina, eliminala, aggiungi una pagina bianca oppure unisci più PDF in un unico documento.</p>
+    </div>
+    <div class="passaggio">
+      <p><strong>🔒 Privacy vera</strong><br>Tutto avviene nel tuo browser: i PDF non vengono caricati su nessun server e non restano salvati da nessuna parte.</p>
+    </div>
+  </div>
+
+  <h2>Da sapere, in chiaro</h2>
+  <p class="nota">Il testo già presente dentro al PDF non si riscrive in posto, carattere per carattere (è così in quasi tutti gli editor): per correggere una riga usa lo strumento <strong>Modifica testo</strong> — tocca la riga, l'editor la copre e inserisce il tuo testo corretto con un carattere standard simile all'originale — oppure la <strong>copertura bianca</strong> con lo strumento Testo. I PDF <strong>protetti da password</strong> non si possono aprire. I file molto grandi possono essere più lenti, perché tutto il lavoro avviene sul tuo telefono o computer: abbi un po' di pazienza e non chiudere la pagina durante il salvataggio.</p>
+</main>
+
+<!-- BANNER OPPORTUNITA (approvati da Gianluca il 24/12/2026) -->
+<div style="max-width:900px;margin:26px auto;padding:0 16px">
+  <a href="https://web.satispay.com/promocode/289ca38e-bb15-440d-ae0c-bcb210de883a" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#ff3d2e,#e01e14);border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbSatispayPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#e01e14">S</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Satispay?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#ffe9e7;margin-top:2px">Scarica l'app dal nostro link e ottieni <strong>5&euro; di benvenuto</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#e01e14;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbSatispayPulse{0%,100%{box-shadow:0 10px 26px rgba(224,30,20,.45)}50%{box-shadow:0 0 0 6px rgba(255,61,46,.35),0 0 38px 12px rgba(255,61,46,.55)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://revolut.com/referral/?referral-code=bisesig!DEC1-26-AR&geo-redirect" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#15181d,#000000);border:2px solid #2c313a;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevolutPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:2rem;color:#000000">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Non hai ancora Revolut?</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#c9d1d9;margin-top:2px">Unisciti a oltre <strong>80 milioni di utenti</strong>: scarica l'app dal nostro link</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scarica ora</span>
+  </a>
+</div>
+<style>@keyframes gbRevolutPulse{0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.5)}50%{box-shadow:0 0 0 6px rgba(255,255,255,.28),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://business.revolut.com/signup?promo=C2B-DEC2-26-AR-H1&ext=bisesig&context=C2B_REFERRAL" target="_blank" rel="noopener sponsored" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(135deg,#0a1e3f,#04122b);border:2px solid #1d3f74;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbRevBizPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#ffffff;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#0a1e3f">R</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Hai un'azienda? Prova Revolut Business</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#bcd2f5;margin-top:2px">Il conto business semplice e veloce per pagamenti e spese: <strong>aprilo dal nostro link</strong></span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#000000;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbRevBizPulse 1.1s ease-in-out infinite">Apri il conto</span>
+  </a>
+</div>
+<style>@keyframes gbRevBizPulse{0%,100%{box-shadow:0 10px 26px rgba(4,18,43,.5)}50%{box-shadow:0 0 0 6px rgba(77,163,255,.30),0 0 38px 12px rgba(255,255,255,.35)}}</style>
+
+<div style="max-width:900px;margin:0 auto 26px;padding:0 16px">
+  <a href="https://www.vetrina2027.it/vetrina-duo.html" style="display:flex;align-items:center;gap:16px;flex-wrap:wrap;justify-content:center;background:linear-gradient(120deg,#6e5514,#c9a227 55%,#a8841c);border:2px solid #8a6d1f;border-radius:18px;padding:20px 26px;text-decoration:none;animation:gbDuoPulse 1.6s ease-in-out infinite">
+    <span style="display:inline-flex;align-items:center;justify-content:center;width:58px;height:58px;background:#3a2c07;border-radius:16px;font-family:'Poppins',Arial,sans-serif;font-weight:900;font-size:1.5rem;color:#f5d76e">VD</span>
+    <span style="flex:1 1 260px;text-align:left">
+      <span style="display:block;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.45rem;color:#ffffff;line-height:1.2">Nuova iniziativa: VETRINA DUO</span>
+      <span style="display:block;font-family:'Nunito',Arial,sans-serif;font-size:1.05rem;color:#fff8e1;margin-top:2px">La card sconti del territorio: fino al <strong>&#8722;50%</strong> e <strong>2&#215;1</strong> per chi va in due. Card <strong>4,99&#8364;/anno</strong>, accredito <strong>gratuito</strong> per le attivit&#224;. Attiva da <strong>febbraio 2027</strong>: entra nel giro!</span>
+    </span>
+    <span style="display:inline-block;background:#ffffff;color:#f5d76e;font-family:'Poppins',Arial,sans-serif;font-weight:800;font-size:1.1rem;padding:13px 24px;border-radius:999px;animation:gbBtnBlink 1.1s ease-in-out infinite">Scopri di pi&#249;</span>
+  </a>
+</div>
+<style>@keyframes gbDuoPulse{0%,100%{box-shadow:0 10px 26px rgba(160,125,20,.45)}50%{box-shadow:0 0 0 6px rgba(201,162,39,.35),0 0 38px 12px rgba(201,162,39,.55)}}</style>
+
+<footer>
+  <p>Editor PDF Bisesi Gianluca — strumento gratuito di Gianluca Bisesi, attività «Siti Web &amp; Social Media Manager»</p>
+  <p><a class="pulsante" href="mailto:contatti@vetrina2027.it">Scrivimi via email</a> <a class="pulsante pulsante-whatsapp" href="https://wa.me/393791607767?text=Buongiorno%2C%20vorrei%20informazioni" target="_blank" rel="noopener">Contattami su WhatsApp</a></p>
+  <p><a href="privacy.html">Privacy</a></p>
+</footer>
+
+<!-- RETE VETRINA -->
+<div style="background:#111111;color:#eeeeee;padding:18px 12px;text-align:center;font-family:Arial,sans-serif;font-size:14px;line-height:1.9">
+<strong>La nostra rete</strong><br>
+<a href="https://vetrinaoccasioni.site/" style="color:#ffb400">Vetrina Occasioni</a> &middot;
+<a href="https://vetrinaauto.space/" style="color:#ffb400">Vetrina Auto</a> &middot;
+<a href="https://vetrinaterminiimerese.fun/" style="color:#ffb400">Vetrina Termini Imerese</a> &middot;
+<a href="https://vetrinaoccasioni.github.io/vetrina-lavoro/" style="color:#ffb400">Vetrina Lavoro</a> &middot;
+<a href="https://vetrinaoccasioni.site/convertitore-file/" style="color:#ffb400">Convertitore File Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/fumetti/" style="color:#ffb400">Fumetti Bisesi Gianluca</a> &middot;
+<a href="https://vetrinaoccasioni.site/editor-pdf/" style="color:#ffb400">Editor PDF Bisesi Gianluca</a> &middot;
+<a href="https://gianlucabisesisocialmediamanager.space/" style="color:#ffb400">Gianluca Bisesi Social Media Manager</a> &middot;
+<a href="https://sitoa99.it/" style="color:#ffb400">Sito a 99€</a> &middot;
+<a href="https://www.vetrina2027.it/" style="color:#ffb400">Siti Web &amp; Social Media Manager</a>
+</div>
+
+<!-- Librerie PDF (CDN): i file dell'utente non vengono mai inviati a questi servizi, viene scaricato solo il codice dei programmi -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="editor.js"></script>
+<script type="module" src="auth.js"></script>
+<script type="module" src="gate.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", function () {
+    navigator.serviceWorker.register("sw.js").catch(function () {});
+  });
+}
+</script>
+</body>
+</html>
