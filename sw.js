@@ -1,6 +1,6 @@
 // Service worker Editor PDF Bisesi Gianluca — cache leggera per avvio rapido dell'app installata.
 // Nota: le librerie PDF e i moduli Firebase arrivano da CDN esterni e non vengono messi in cache qui.
-var CACHE = "editor-pdf-v1";
+var CACHE = "editor-pdf-v2";
 var PAGINE = [
   "./",
   "./index.html",
