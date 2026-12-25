@@ -2,7 +2,7 @@
 // Regola ferrea di Gianluca: l'Editor PDF è GRATUITO, ma si usa solo
 // dopo la registrazione gratuita con email verificata (link di Firebase
 // oppure codice OTP via email: il segno OTP sta su Firestore «utenti»/<uid>).
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { initializeApp, getApps, getApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import { getFirestore, doc, getDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
@@ -44,7 +44,7 @@ const cfg = window.FIREBASE_CONFIG || {};
 if (!cfg.apiKey || cfg.apiKey === "DA_INSERIRE") {
   mostraBlocco("La registrazione è in fase di attivazione: riprova più tardi, oppure contattaci via email.");
 } else {
-  const app = initializeApp(cfg, "gate");
+  const app = getApps().length ? getApp() : initializeApp(cfg);
   const auth = getAuth(app);
   const db = getFirestore(app);
   // Finché Firebase non risponde, l'editor resta nascosto e bloccato.
