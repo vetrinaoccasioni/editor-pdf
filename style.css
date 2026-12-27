@@ -489,3 +489,9 @@ ul,ol{list-style-position:inside}
   }
   .miniatura { flex: 0 0 84px; }
 }
+
+/* Regola ferrea 27/12/2026: dentro l'app installata (standalone) si vede SOLO il materiale dell'app:
+   niente pillole, biglietto, striscia rete, riquadro tester o banner promozionali. Da browser resta tutto. */
+@media (display-mode: standalone) {
+  .bp-pill, .bp-pop, .gbv-box, .rete-strip, .tst-box, .gbv-promo, .installa-app, .banner-gratuito { display: none !important; }
+}
